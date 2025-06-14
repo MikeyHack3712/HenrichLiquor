@@ -93,33 +93,37 @@ export default function NewsletterSignup() {
         </motion.div>
         
         <motion.div 
-          className="glass-morphism rounded-2xl p-8 md:p-12 max-w-2xl mx-auto"
+          className="glass-morphism rounded-2xl p-8 md:p-12 max-w-2xl mx-auto relative z-20"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 relative z-30">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Input
+              <input
                 {...form.register("name")}
                 placeholder="Your Royal Name"
-                className="w-full px-6 py-4 bg-charcoal/50 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none transition-colors duration-300 font-inter"
+                className="w-full px-6 py-4 bg-charcoal/70 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter relative z-40"
+                style={{ pointerEvents: 'auto' }}
               />
-              <Input
+              <input
                 {...form.register("email")}
                 type="email"
                 placeholder="Your Royal Email"
-                className="w-full px-6 py-4 bg-charcoal/50 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none transition-colors duration-300 font-inter"
+                className="w-full px-6 py-4 bg-charcoal/70 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter relative z-40"
+                style={{ pointerEvents: 'auto' }}
               />
             </div>
             
-            <div className="flex items-center justify-center space-x-3 text-gray-300">
-              <Checkbox
+            <div className="flex items-center justify-center space-x-3 text-gray-300 relative z-40">
+              <input
                 {...form.register("agree")}
+                type="checkbox"
                 id="subscribe"
-                className="w-5 h-5 text-royal-gold bg-charcoal border-royal-gold rounded focus:ring-royal-gold"
+                className="w-5 h-5 text-royal-gold bg-charcoal border border-royal-gold rounded focus:ring-royal-gold focus:ring-2 cursor-pointer"
+                style={{ pointerEvents: 'auto' }}
               />
-              <label htmlFor="subscribe" className="font-inter text-sm">
+              <label htmlFor="subscribe" className="font-inter text-sm cursor-pointer">
                 I agree to receive exclusive royal content and updates
               </label>
             </div>
@@ -128,13 +132,14 @@ export default function NewsletterSignup() {
               <p className="text-red-400 text-sm">{form.formState.errors.agree.message}</p>
             )}
             
-            <Button
+            <button
               type="submit"
               disabled={subscribeMutation.isPending}
-              className="w-full bg-gold-gradient text-luxury-black px-8 py-4 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1 disabled:opacity-50"
+              className="w-full bg-gold-gradient text-luxury-black px-8 py-4 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1 disabled:opacity-50 cursor-pointer relative z-40"
+              style={{ pointerEvents: 'auto' }}
             >
               {subscribeMutation.isPending ? "Claiming Your Crown..." : "Claim Your Crown"}
-            </Button>
+            </button>
           </form>
           
           <motion.div 
@@ -145,7 +150,7 @@ export default function NewsletterSignup() {
           >
             <div>
               <div className="text-2xl font-bold text-royal-gold">
-                {subscriberCount?.count || 0}+
+                {(subscriberCount as any)?.count || 0}+
               </div>
               <div className="text-gray-300 font-inter text-sm">Royal Subscribers</div>
             </div>
