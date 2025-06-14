@@ -3,7 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Volume2, VolumeX, Play, Pause, Wine, Sparkles, Waves } from "lucide-react";
+import { Volume2, VolumeX, Play, Pause, Wine, Sparkles, Waves, Music } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 
 interface AmbientSound {
@@ -31,6 +31,14 @@ export default function DigitalTastingRoom() {
       description: 'Original composition by our master creator - intimate and luxurious',
       color: 'from-royal-gold to-champagne',
       audioUrl: '/sounds/love-in-the-moment.wav'
+    },
+    {
+      id: 'rasinMwen',
+      name: 'Rasin Mwen',
+      icon: Sparkles,
+      description: 'Soulful Haitian masterpiece - deep roots and cultural essence',
+      color: 'from-emerald-600 to-green-500',
+      audioUrl: '/sounds/rasin-mwen-mastered.wav'
     },
     {
       id: 'caribbean',
