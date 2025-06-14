@@ -22,6 +22,13 @@ export default function DigitalTastingRoom() {
 
   const ambientSounds: AmbientSound[] = [
     {
+      id: 'loveMoment',
+      name: 'Love in the Moment',
+      icon: Sparkles,
+      description: 'Original composition by our master creator - intimate and luxurious',
+      color: 'from-royal-gold to-champagne'
+    },
+    {
       id: 'caribbean',
       name: 'Caribbean Breeze',
       icon: Waves,
@@ -34,13 +41,6 @@ export default function DigitalTastingRoom() {
       icon: Wine,
       description: 'Authentic distillery ambiance with subtle craft sounds',
       color: 'from-amber-600 to-yellow-500'
-    },
-    {
-      id: 'royal',
-      name: 'Royal Chamber',
-      icon: Sparkles,
-      description: 'Elegant classical atmosphere with luxury ambiance',
-      color: 'from-purple-600 to-pink-500'
     }
   ];
 
