@@ -1,27 +1,24 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Volume2, VolumeX, Play, Pause, Wine, Sparkles, Waves } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
+import { useAmbientAudio } from "@/hooks/useAmbientAudio";
 
 interface AmbientSound {
   id: string;
   name: string;
   icon: any;
   description: string;
-  audioUrl: string;
   color: string;
 }
 
 export default function DigitalTastingRoom() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentSound, setCurrentSound] = useState<string>('caribbean');
-  const [volume, setVolume] = useState([0.3]);
-  const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
+  const { isPlaying, currentSound, volume, playSound, stopAllSounds, updateVolume } = useAmbientAudio();
 
   const ambientSounds: AmbientSound[] = [
     {
@@ -29,7 +26,6 @@ export default function DigitalTastingRoom() {
       name: 'Caribbean Breeze',
       icon: Waves,
       description: 'Gentle ocean waves and tropical atmosphere',
-      audioUrl: '/sounds/caribbean-waves.mp3',
       color: 'from-blue-500 to-cyan-400'
     },
     {
@@ -37,7 +33,6 @@ export default function DigitalTastingRoom() {
       name: 'Master Distillery',
       icon: Wine,
       description: 'Authentic distillery ambiance with subtle craft sounds',
-      audioUrl: '/sounds/distillery-ambient.mp3',
       color: 'from-amber-600 to-yellow-500'
     },
     {
@@ -45,7 +40,6 @@ export default function DigitalTastingRoom() {
       name: 'Royal Chamber',
       icon: Sparkles,
       description: 'Elegant classical atmosphere with luxury ambiance',
-      audioUrl: '/sounds/royal-chamber.mp3',
       color: 'from-purple-600 to-pink-500'
     }
   ];
@@ -73,81 +67,8 @@ export default function DigitalTastingRoom() {
     }
   ];
 
-  useEffect(() => {
-    // Create audio element for ambient sounds
-    const audio = new Audio();
-    audio.loop = true;
-    audio.volume = volume[0];
-    setAudioElement(audio);
-
-    return () => {
-      audio.pause();
-      audio.src = '';
-    };
-  }, []);
-
-  useEffect(() => {
-    if (audioElement) {
-      audioElement.volume = volume[0];
-    }
-  }, [volume, audioElement]);
-
-  const toggleAmbientSound = (soundId: string) => {
-    if (!audioElement) return;
-
-    if (isPlaying && currentSound === soundId) {
-      audioElement.pause();
-      setIsPlaying(false);
-    } else {
-      const sound = ambientSounds.find(s => s.id === soundId);
-      if (sound) {
-        audioElement.src = sound.audioUrl;
-        audioElement.play().catch(() => {
-          // Fallback: Create a subtle white noise effect using Web Audio API
-          createWhiteNoise();
-        });
-        setCurrentSound(soundId);
-        setIsPlaying(true);
-      }
-    }
-  };
-
-  const createWhiteNoise = () => {
-    // Fallback ambient sound using Web Audio API
-    try {
-      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const bufferSize = 2 * audioContext.sampleRate;
-      const noiseBuffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      
-      for (let i = 0; i < bufferSize; i++) {
-        output[i] = Math.random() * 0.1 - 0.05; // Very subtle white noise
-      }
-      
-      const whiteNoise = audioContext.createBufferSource();
-      whiteNoise.buffer = noiseBuffer;
-      whiteNoise.loop = true;
-      
-      const gainNode = audioContext.createGain();
-      gainNode.gain.value = volume[0] * 0.1; // Very low volume
-      
-      whiteNoise.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-      whiteNoise.start(0);
-      
-      setTimeout(() => {
-        whiteNoise.stop();
-      }, 30000); // Stop after 30 seconds
-    } catch (error) {
-      console.log('Audio context not available');
-    }
-  };
-
-  const stopAllSounds = () => {
-    if (audioElement) {
-      audioElement.pause();
-      setIsPlaying(false);
-    }
+  const handleVolumeChange = (newVolume: number[]) => {
+    updateVolume(newVolume[0]);
   };
 
   return (
@@ -197,7 +118,7 @@ export default function DigitalTastingRoom() {
                           ? 'border-royal-gold bg-royal-gold/10' 
                           : 'border-gray-600 hover:border-royal-gold/50'
                       }`}
-                      onClick={() => toggleAmbientSound(sound.id)}
+                      onClick={() => playSound(sound.id)}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
@@ -231,8 +152,8 @@ export default function DigitalTastingRoom() {
                     </Button>
                   </div>
                   <Slider
-                    value={volume}
-                    onValueChange={setVolume}
+                    value={[volume]}
+                    onValueChange={handleVolumeChange}
                     max={1}
                     step={0.1}
                     className="w-full"
