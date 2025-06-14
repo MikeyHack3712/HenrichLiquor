@@ -47,7 +47,7 @@ export default function Navigation() {
           </motion.div>
 
           <div className="hidden md:flex items-center space-x-8">
-            {[
+            {location === "/" && [
               { label: "Home", id: "home" },
               { label: "Our Story", id: "story" },
               { label: "Krémétis", id: "product" },
@@ -65,6 +65,50 @@ export default function Navigation() {
                 {item.label}
               </motion.button>
             ))}
+            
+            {/* Authentication Controls */}
+            <div className="flex items-center space-x-4">
+              {isAuthenticated ? (
+                <div className="flex items-center space-x-4">
+                  <div className="flex items-center space-x-2 text-white">
+                    <User size={18} className="text-royal-gold" />
+                    <span className="font-inter text-sm">
+                      {user?.firstName} {user?.lastName}
+                    </span>
+                  </div>
+                  <Button
+                    onClick={logout}
+                    disabled={isLoggingOut}
+                    variant="outline"
+                    size="sm"
+                    className="border-royal-gold/30 text-white hover:bg-royal-gold hover:text-luxury-black transition-all duration-300"
+                  >
+                    <LogOut size={16} className="mr-2" />
+                    {isLoggingOut ? "Signing Out..." : "Sign Out"}
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex items-center space-x-3">
+                  <Link href="/login">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="border-royal-gold/30 text-white hover:bg-royal-gold hover:text-luxury-black transition-all duration-300"
+                    >
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link href="/register">
+                    <Button
+                      size="sm"
+                      className="bg-gold-gradient text-luxury-black hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300"
+                    >
+                      Join Royal Circle
+                    </Button>
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
 
           <button
@@ -86,7 +130,7 @@ export default function Navigation() {
             transition={{ duration: 0.3 }}
           >
             <div className="px-4 py-6 space-y-4">
-              {[
+              {location === "/" && [
                 { label: "Home", id: "home" },
                 { label: "Our Story", id: "story" },
                 { label: "Krémétis", id: "product" },
@@ -101,6 +145,55 @@ export default function Navigation() {
                   {item.label}
                 </button>
               ))}
+              
+              {/* Mobile Authentication Controls */}
+              <div className="pt-4 border-t border-royal-gold/20">
+                {isAuthenticated ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center space-x-2 text-white">
+                      <User size={18} className="text-royal-gold" />
+                      <span className="font-inter text-sm">
+                        {user?.firstName} {user?.lastName}
+                      </span>
+                    </div>
+                    <Button
+                      onClick={() => {
+                        logout();
+                        setIsMobileMenuOpen(false);
+                      }}
+                      disabled={isLoggingOut}
+                      variant="outline"
+                      size="sm"
+                      className="w-full border-royal-gold/30 text-white hover:bg-royal-gold hover:text-luxury-black transition-all duration-300"
+                    >
+                      <LogOut size={16} className="mr-2" />
+                      {isLoggingOut ? "Signing Out..." : "Sign Out"}
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <Link href="/login">
+                      <Button
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        variant="outline"
+                        size="sm"
+                        className="w-full border-royal-gold/30 text-white hover:bg-royal-gold hover:text-luxury-black transition-all duration-300"
+                      >
+                        Sign In
+                      </Button>
+                    </Link>
+                    <Link href="/register">
+                      <Button
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        size="sm"
+                        className="w-full bg-gold-gradient text-luxury-black hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300"
+                      >
+                        Join Royal Circle
+                      </Button>
+                    </Link>
+                  </div>
+                )}
+              </div>
             </div>
           </motion.div>
         )}
