@@ -120,8 +120,8 @@ export default function Preorder() {
                     />
                     <div className="flex-1">
                       <h4 className="font-playfair text-xl text-white">Krémétis Premium Edition</h4>
-                      <p className="text-gray-300 text-sm">750ml | 15% ABV | Limited First Release</p>
-                      <p className="text-royal-gold text-sm mt-1">Expected: Spring 2025</p>
+                      <p className="text-gray-300 text-sm">750ml | 15% ABV | Dairy-Free Coconut | Limited First Release</p>
+                      <p className="text-royal-gold text-sm mt-1">✓ Vegan ✓ Lactose-Free ✓ World's First | Expected: Spring 2025</p>
                     </div>
                   </div>
 

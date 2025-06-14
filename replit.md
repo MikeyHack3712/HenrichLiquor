@@ -127,6 +127,7 @@ This is a luxury brand website for Henrich Liquor, featuring their flagship prod
 - June 14, 2025. Implemented complete authentication system with login/register pages, session management, and database integration
 - June 14, 2025. Fixed production deployment issues and made website publicly accessible at henrichliquor.com
 - June 14, 2025. Transformed website to present Krémétis as "coming soon" with complete preorder functionality at $89.99
+- June 14, 2025. Repositioned Krémétis as the world's first dairy-free coconut cream liqueur - emphasizing inclusive luxury for vegans and lactose-intolerant individuals while maintaining Haitian heritage
 
 ## User Preferences
 
