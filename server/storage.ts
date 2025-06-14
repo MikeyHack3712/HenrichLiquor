@@ -49,6 +49,22 @@ export class DatabaseStorage implements IStorage {
   async getAllSubscribers(): Promise<Subscriber[]> {
     return await db.select().from(subscribers);
   }
+
+  async createPreorder(insertPreorder: InsertPreorder): Promise<Preorder> {
+    const [preorder] = await db
+      .insert(preorders)
+      .values(insertPreorder)
+      .returning();
+    return preorder;
+  }
+
+  async getAllPreorders(): Promise<Preorder[]> {
+    return await db.select().from(preorders);
+  }
+
+  async getPreordersByEmail(email: string): Promise<Preorder[]> {
+    return await db.select().from(preorders).where(eq(preorders.email, email));
+  }
 }
 
 export const storage = new DatabaseStorage();

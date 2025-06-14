@@ -62,12 +62,13 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
           >
-            <Button
-              onClick={() => scrollToSection("product")}
-              className="bg-gold-gradient text-luxury-black px-8 py-4 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1"
-            >
-              Preorder Krémétis
-            </Button>
+            <a href="/preorder">
+              <Button
+                className="bg-gold-gradient text-luxury-black px-8 py-4 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1"
+              >
+                Preorder Krémétis
+              </Button>
+            </a>
             <Button
               variant="outline"
               onClick={() => scrollToSection("stories")}

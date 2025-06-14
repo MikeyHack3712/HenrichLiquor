@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import bcrypt from "bcryptjs";
 import session from "express-session";
 import { loginSchema, registerSchema } from "@shared/schema";
-import { insertSubscriberSchema } from "@shared/schema";
+import { insertSubscriberSchema, insertPreorderSchema } from "@shared/schema";
 import { z } from "zod";
 
 // Extend Express Request type to include session
@@ -173,6 +173,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ count: subscribers.length });
     } catch (error) {
       res.status(500).json({ message: "Failed to get subscriber count." });
+    }
+  });
+
+  // Preorder endpoint
+  app.post("/api/preorders", async (req, res) => {
+    try {
+      const validatedData = insertPreorderSchema.parse(req.body);
+      
+      // Calculate total amount based on quantity
+      const basePrice = 89.99;
+      const totalAmount = (basePrice * validatedData.quantity).toFixed(2);
+      
+      const preorderData = {
+        ...validatedData,
+        totalAmount: totalAmount,
+      };
+      
+      const preorder = await storage.createPreorder(preorderData);
+      res.status(201).json({ 
+        message: "Preorder confirmed! Welcome to the Royal Circle.",
+        preorder: {
+          id: preorder.id,
+          firstName: preorder.firstName,
+          lastName: preorder.lastName,
+          email: preorder.email,
+          quantity: preorder.quantity,
+          totalAmount: preorder.totalAmount,
+          status: preorder.status
+        }
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          message: "Invalid data provided.",
+          errors: error.errors
+        });
+      }
+      res.status(500).json({ message: "Failed to process preorder. Please try again." });
+    }
+  });
+
+  // Get preorders for admin (optional)
+  app.get("/api/preorders", async (req, res) => {
+    try {
+      const preorders = await storage.getAllPreorders();
+      res.json({ preorders });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get preorders." });
     }
   });
 

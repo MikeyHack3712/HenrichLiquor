@@ -34,9 +34,9 @@ This is a luxury brand website for Henrich Liquor, featuring their flagship prod
 
 ### Core Pages
 - **Home Page**: Single-page application with multiple sections
-  - Hero section with luxury branding
+  - Hero section with luxury branding and preorder call-to-action
   - Brand story with animated elements
-  - Product showcase with tasting notes
+  - Product showcase with "Coming Soon" preorder section
   - Video gallery for brand content
   - Newsletter signup form
   - Contact information footer
@@ -45,6 +45,13 @@ This is a luxury brand website for Henrich Liquor, featuring their flagship prod
   - Registration page with form validation
   - User session management with secure cookies
   - Password hashing with bcryptjs
+- **Preorder Page**: Full customer preorder functionality
+  - Comprehensive preorder form with validation
+  - Product details and pricing ($89.99 preorder price)
+  - Shipping address collection
+  - Quantity selection (1-6 bottles)
+  - Terms and conditions agreement
+  - Age verification (21+)
 
 ### UI System
 - **Design Language**: Luxury-focused with royal gold accents
