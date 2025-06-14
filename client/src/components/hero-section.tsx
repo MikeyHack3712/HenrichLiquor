@@ -53,7 +53,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Experience the legacy of Haitian Kremas in every sip. Crafted for royalty, designed to remind you that your crown was never buried—just forgotten.
+            Krémétis is not just a drink — it’s a ceremony. A reawakening of Haitian Kremas, reimagined for the bold and the sovereign. Each sip is a tribute to ancestral excellence — crafted for royalty, bottled to remind you: your crown was never lost… only waiting to be claimed.
           </motion.p>
           
           <motion.div 
