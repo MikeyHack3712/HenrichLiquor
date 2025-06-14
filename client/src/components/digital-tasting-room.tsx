@@ -1,11 +1,10 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Volume2, VolumeX, Play, Pause, Wine, Sparkles, Waves } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
-import { useAmbientAudio } from "@/hooks/useAmbientAudio";
 
 interface AmbientSound {
   id: string;
@@ -13,12 +12,16 @@ interface AmbientSound {
   icon: any;
   description: string;
   color: string;
+  audioUrl?: string;
 }
 
 export default function DigitalTastingRoom() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
-  const { isPlaying, currentSound, volume, playSound, stopAllSounds, updateVolume } = useAmbientAudio();
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentSound, setCurrentSound] = useState<string>('');
+  const [volume, setVolume] = useState([0.3]);
+  const audioElementRef = useRef<HTMLAudioElement | null>(null);
 
   const ambientSounds: AmbientSound[] = [
     {
@@ -26,7 +29,8 @@ export default function DigitalTastingRoom() {
       name: 'Love in the Moment',
       icon: Sparkles,
       description: 'Original composition by our master creator - intimate and luxurious',
-      color: 'from-royal-gold to-champagne'
+      color: 'from-royal-gold to-champagne',
+      audioUrl: '/sounds/love-in-the-moment.wav'
     },
     {
       id: 'caribbean',
@@ -67,9 +71,54 @@ export default function DigitalTastingRoom() {
     }
   ];
 
-  const handleVolumeChange = (newVolume: number[]) => {
-    updateVolume(newVolume[0]);
-  };
+  const playSound = useCallback(async (soundId: string) => {
+    const sound = ambientSounds.find(s => s.id === soundId);
+    if (!sound || !sound.audioUrl) return;
+
+    // If same sound is playing, stop it
+    if (isPlaying && currentSound === soundId) {
+      if (audioElementRef.current) {
+        audioElementRef.current.pause();
+      }
+      setIsPlaying(false);
+      setCurrentSound('');
+      return;
+    }
+
+    // Stop current audio if playing
+    if (audioElementRef.current) {
+      audioElementRef.current.pause();
+    }
+
+    try {
+      const audio = new Audio(sound.audioUrl);
+      audio.loop = true;
+      audio.volume = volume[0];
+      audioElementRef.current = audio;
+      
+      await audio.play();
+      setIsPlaying(true);
+      setCurrentSound(soundId);
+    } catch (error) {
+      console.warn('Audio playback failed:', error);
+    }
+  }, [isPlaying, currentSound, volume, ambientSounds]);
+
+  const stopAllSounds = useCallback(() => {
+    if (audioElementRef.current) {
+      audioElementRef.current.pause();
+      audioElementRef.current = null;
+    }
+    setIsPlaying(false);
+    setCurrentSound('');
+  }, []);
+
+  const handleVolumeChange = useCallback((newVolume: number[]) => {
+    setVolume(newVolume);
+    if (audioElementRef.current) {
+      audioElementRef.current.volume = newVolume[0];
+    }
+  }, []);
 
   return (
     <section id="tasting-room" className="py-20 bg-gradient-to-br from-luxury-black via-charcoal to-luxury-black relative overflow-hidden" ref={ref}>
@@ -116,22 +165,34 @@ export default function DigitalTastingRoom() {
                       className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-300 ${
                         currentSound === sound.id && isPlaying 
                           ? 'border-royal-gold bg-royal-gold/10' 
-                          : 'border-gray-600 hover:border-royal-gold/50'
+                          : sound.audioUrl 
+                            ? 'border-gray-600 hover:border-royal-gold/50'
+                            : 'border-gray-800 opacity-50 cursor-not-allowed'
                       }`}
-                      onClick={() => playSound(sound.id)}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
+                      onClick={() => sound.audioUrl && playSound(sound.id)}
+                      whileHover={sound.audioUrl ? { scale: 1.02 } : {}}
+                      whileTap={sound.audioUrl ? { scale: 0.98 } : {}}
                     >
                       <div className="flex items-center space-x-4">
                         <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${sound.color} flex items-center justify-center`}>
                           <sound.icon className="text-white text-xl" />
                         </div>
                         <div className="flex-1">
-                          <h4 className="text-white font-semibold">{sound.name}</h4>
+                          <h4 className="text-white font-semibold flex items-center">
+                            {sound.name}
+                            {sound.id === 'loveMoment' && (
+                              <span className="ml-2 text-xs bg-royal-gold text-luxury-black px-2 py-1 rounded-full">
+                                ORIGINAL
+                              </span>
+                            )}
+                          </h4>
                           <p className="text-gray-400 text-sm">{sound.description}</p>
+                          {!sound.audioUrl && (
+                            <p className="text-gray-500 text-xs italic">Coming soon</p>
+                          )}
                         </div>
                         <div className="text-royal-gold">
-                          {currentSound === sound.id && isPlaying ? <Pause /> : <Play />}
+                          {sound.audioUrl && currentSound === sound.id && isPlaying ? <Pause /> : <Play />}
                         </div>
                       </div>
                     </motion.div>
@@ -152,7 +213,7 @@ export default function DigitalTastingRoom() {
                     </Button>
                   </div>
                   <Slider
-                    value={[volume]}
+                    value={volume}
                     onValueChange={handleVolumeChange}
                     max={1}
                     step={0.1}
