@@ -9,19 +9,19 @@ export default function ProductShowcase() {
   const tastingNotes = [
     {
       category: "Aroma",
-      description: "Rich vanilla, cinnamon, and tropical coconut with hints of Caribbean spices"
+      description: "Rich coconut cream, vanilla, and warm cinnamon with authentic Caribbean spices"
     },
     {
       category: "Taste", 
-      description: "Velvety smooth cream balanced with aged rum and exotic island flavors"
+      description: "Silky dairy-free coconut cream perfectly balanced with premium aged rum and traditional Kremas spices"
     },
     {
       category: "Finish",
-      description: "Long, luxurious finish with warming spices and subtle sweetness"
+      description: "Long, luxurious finish with warming spices, coconut sweetness, and Haitian heritage"
     },
     {
-      category: "Serve",
-      description: "Best enjoyed neat, on ice, or as a base for royal cocktails"
+      category: "Revolutionary",
+      description: "World's first dairy-free coconut cream liqueur - inclusive luxury for vegans and lactose-intolerant"
     }
   ];
 
@@ -53,7 +53,7 @@ export default function ProductShowcase() {
             Preorder <span className="text-royal-gold">Krémétis</span>
           </h2>
           <p className="font-inter text-xl text-gray-300 max-w-3xl mx-auto">
-            Be among the first to experience our flagship premium cream liqueur. Reserve your bottle today.
+            Be among the first to experience the world's first dairy-free coconut cream liqueur. Revolutionary taste, inclusive luxury.
           </p>
         </motion.div>
         
@@ -109,7 +109,8 @@ export default function ProductShowcase() {
                   <div className="flex justify-between items-center mb-4">
                     <div>
                       <h4 className="font-playfair text-xl text-white">Krémétis Premium Edition</h4>
-                      <p className="text-gray-300 text-sm">750ml | 15% ABV | Limited First Release</p>
+                      <p className="text-gray-300 text-sm">750ml | 15% ABV | Dairy-Free Coconut | Limited First Release</p>
+                      <p className="text-royal-gold text-xs mt-1">✓ Vegan ✓ Lactose-Free ✓ First of Its Kind</p>
                     </div>
                     <div className="text-right">
                       <div className="text-2xl font-bold text-royal-gold">$89.99</div>

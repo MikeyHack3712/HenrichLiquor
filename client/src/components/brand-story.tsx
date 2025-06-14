@@ -17,10 +17,10 @@ export default function BrandStory() {
           transition={{ duration: 0.8 }}
         >
           <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-6">
-            The <span className="text-royal-gold">Royal</span> Heritage
+            The <span className="text-royal-gold">Revolutionary</span> Heritage
           </h2>
           <p className="font-inter text-xl text-gray-300 max-w-3xl mx-auto">
-            Born from the rich traditions of Haitian Kremas, Krémétis embodies centuries of Caribbean excellence and royal craftsmanship.
+            Born from the rich traditions of Haitian Kremas, Krémétis revolutionizes centuries of Caribbean excellence with the world's first dairy-free coconut cream liqueur - inclusive luxury for everyone.
           </p>
         </motion.div>
         
@@ -48,18 +48,18 @@ export default function BrandStory() {
               {[
                 {
                   icon: Crown,
-                  title: "Heritage & Tradition",
-                  description: "Rooted in the authentic Haitian Kremas recipe, passed down through generations of master craftsmen."
+                  title: "Revolutionary Heritage",
+                  description: "Honoring authentic Haitian Kremas tradition while breaking barriers with the world's first dairy-free coconut cream liqueur."
                 },
                 {
                   icon: Gem,
-                  title: "Premium Ingredients",
-                  description: "Only the finest Caribbean rum, fresh cream, and exotic spices create our signature royal blend."
+                  title: "Inclusive Luxury",
+                  description: "Premium Caribbean rum, rich coconut cream, and authentic spices create a royal experience for vegans and lactose-intolerant alike."
                 },
                 {
                   icon: Star,
-                  title: "Royal Experience",
-                  description: "Every sip reminds you of your inherent royalty—your crown was never buried, just forgotten."
+                  title: "For Everyone",
+                  description: "True luxury means everyone can enjoy heritage. Your crown was never lost, and now everyone can claim it."
                 }
               ].map((item, index) => (
                 <motion.div 

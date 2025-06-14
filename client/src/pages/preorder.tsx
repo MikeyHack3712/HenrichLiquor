@@ -101,7 +101,7 @@ export default function Preorder() {
               Preorder <span className="text-royal-gold">Krémétis</span>
             </h1>
             <p className="font-inter text-xl text-gray-300 max-w-2xl mx-auto">
-              Reserve your bottle of our premium Haitian cream liqueur. Be among the first to experience royal excellence.
+              Reserve your bottle of the world's first dairy-free coconut cream liqueur. Be among the first to experience revolutionary Haitian heritage.
             </p>
           </div>
 
