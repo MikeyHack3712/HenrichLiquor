@@ -18,6 +18,11 @@ export function useAmbientAudio() {
       name: 'Love in the Moment',
       audioUrl: '/sounds/love-in-the-moment.wav'
     },
+    rasinMwen: {
+      id: 'rasinMwen',
+      name: 'Rasin Mwen',
+      audioUrl: '/sounds/rasin-mwen-mastered.wav'
+    },
     caribbean: {
       id: 'caribbean',
       name: 'Caribbean Breeze',

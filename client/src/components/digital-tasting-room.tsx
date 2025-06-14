@@ -188,7 +188,7 @@ export default function DigitalTastingRoom() {
                         <div className="flex-1">
                           <h4 className="text-white font-semibold flex items-center">
                             {sound.name}
-                            {sound.id === 'loveMoment' && (
+                            {(sound.id === 'loveMoment' || sound.id === 'rasinMwen') && (
                               <span className="ml-2 text-xs bg-royal-gold text-luxury-black px-2 py-1 rounded-full">
                                 ORIGINAL
                               </span>
