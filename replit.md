@@ -126,6 +126,7 @@ This is a luxury brand website for Henrich Liquor, featuring their flagship prod
 - June 14, 2025. Corrected brand hierarchy: Henrich Liquor is the brand name, Krémétis is the flagship product
 - June 14, 2025. Implemented complete authentication system with login/register pages, session management, and database integration
 - June 14, 2025. Fixed production deployment issues and made website publicly accessible at henrichliquor.com
+- June 14, 2025. Transformed website to present Krémétis as "coming soon" with complete preorder functionality at $89.99
 
 ## User Preferences
 
