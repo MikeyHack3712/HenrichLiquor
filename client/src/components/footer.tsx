@@ -19,7 +19,7 @@ export default function Footer() {
   const quickLinks = [
     { label: "Home", id: "home" },
     { label: "Our Story", id: "story" },
-    { label: "Krémétis", id: "product" },
+    { label: "Henrich Liquor", id: "product" },
     { label: "Royal Stories", id: "stories" }
   ];
 

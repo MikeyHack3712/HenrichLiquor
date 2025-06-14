@@ -111,7 +111,9 @@ This is a luxury brand website for Henrich Liquor, a premium Haitian cream lique
 
 ## Changelog
 - June 14, 2025. Initial setup
+- June 14, 2025. Updated brand name from "Krémétis" to "Henrich Liquor" throughout application
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Brand name: Henrich Liquor (premium Haitian cream liqueur)
