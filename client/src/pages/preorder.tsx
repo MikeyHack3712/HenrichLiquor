@@ -101,7 +101,7 @@ export default function Preorder() {
               Preorder <span className="text-royal-gold">Krémétis</span>
             </h1>
             <p className="font-inter text-xl text-gray-300 max-w-2xl mx-auto">
-              Reserve your bottle of the world's first dairy-free coconut cream liqueur. Be among the first to experience revolutionary Haitian heritage.
+              Reserve your bottle of the first Royal dairy-free cream liqueur. Be among the first to experience revolutionary Haitian heritage.
             </p>
           </div>
 
@@ -121,7 +121,7 @@ export default function Preorder() {
                     <div className="flex-1">
                       <h4 className="font-playfair text-xl text-white">Krémétis Premium Edition</h4>
                       <p className="text-gray-300 text-sm">750ml | 15% ABV | Dairy-Free Coconut | Limited First Release</p>
-                      <p className="text-royal-gold text-sm mt-1">✓ Vegan ✓ Lactose-Free ✓ World's First | Expected: Spring 2025</p>
+                      <p className="text-royal-gold text-sm mt-1">✓ Vegan ✓ Lactose-Free ✓ First Royal Dairy-Free | Expected: Spring 2025</p>
                     </div>
                   </div>
 

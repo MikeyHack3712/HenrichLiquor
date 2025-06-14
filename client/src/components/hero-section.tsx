@@ -52,7 +52,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              Krémétis is not just a drink — it's a revolution. The world's first dairy-free coconut cream liqueur, reimagining Haitian Kremas for everyone. Vegan, lactose-free, and unapologetically royal. A drink for literally everyone who enjoys classic flavors with culture and deep history. Your crown was never lost… only waiting to be claimed.
+              Krémétis is not just a drink — it's a revolution. The first Royal dairy-free cream liqueur, reimagining Haitian Kremas for everyone. Vegan, lactose-free, and unapologetically royal. A drink for literally everyone who enjoys classic flavors with culture and deep history. Your crown was never lost… only waiting to be claimed.
             </motion.p>
             
             <motion.div 

@@ -21,7 +21,7 @@ export default function ProductShowcase() {
     },
     {
       category: "Revolutionary",
-      description: "World's first dairy-free coconut cream liqueur - inclusive luxury for vegans and lactose-intolerant"
+      description: "First Royal dairy-free cream liqueur - inclusive luxury for vegans and lactose-intolerant"
     }
   ];
 
