@@ -113,8 +113,8 @@ export default function ProductShowcase() {
                       <p className="text-royal-gold text-xs mt-1">✓ Vegan ✓ Lactose-Free ✓ First of Its Kind</p>
                     </div>
                     <div className="text-right">
-                      <div className="text-2xl font-bold text-royal-gold">$89.99</div>
-                      <div className="text-gray-400 text-sm line-through">$109.99</div>
+                      <div className="text-2xl font-bold text-royal-gold">$49.99</div>
+                      <div className="text-gray-400 text-sm line-through">$89.99</div>
                     </div>
                   </div>
                   <div className="text-sm text-gray-300 mb-4">

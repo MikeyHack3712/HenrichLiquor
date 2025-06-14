@@ -74,9 +74,9 @@ export default function Preorder() {
     preorderMutation.mutate(data);
   };
 
-  const basePrice = 89.99;
+  const basePrice = 49.99;
   const totalPrice = basePrice * selectedQuantity;
-  const savings = (109.99 - 89.99) * selectedQuantity;
+  const savings = (89.99 - 49.99) * selectedQuantity;
 
   return (
     <div className="min-h-screen bg-luxury-gradient">

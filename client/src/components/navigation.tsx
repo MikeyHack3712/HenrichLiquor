@@ -51,6 +51,7 @@ export default function Navigation() {
               { label: "Home", id: "home" },
               { label: "Our Story", id: "story" },
               { label: "Krémétis", id: "product" },
+              { label: "Tasting Room", id: "tasting-room" },
               { label: "Royal Stories", id: "stories" },
               { label: "Contact", id: "contact" },
             ].map((item, index) => (
