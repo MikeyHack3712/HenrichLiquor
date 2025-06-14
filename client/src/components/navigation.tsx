@@ -43,7 +43,7 @@ export default function Navigation() {
             transition={{ duration: 0.6 }}
           >
             <Crown className="text-royal-gold text-2xl" />
-            <span className="font-playfair text-2xl font-bold text-white">Henrich</span>
+            <span className="font-playfair text-2xl font-bold text-white">Henrich Liquor</span>
           </motion.div>
 
           <div className="hidden md:flex items-center space-x-8">
