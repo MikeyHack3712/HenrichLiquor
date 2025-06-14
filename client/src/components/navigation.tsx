@@ -1,10 +1,15 @@
 import { useState, useEffect } from "react";
-import { Crown, Menu, X } from "lucide-react";
+import { Crown, Menu, X, User, LogOut } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link, useLocation } from "wouter";
+import { useAuth } from "@/hooks/useAuth";
+import { Button } from "@/components/ui/button";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
+  const { user, isAuthenticated, logout, isLoggingOut } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {

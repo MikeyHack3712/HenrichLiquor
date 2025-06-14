@@ -1,4 +1,6 @@
 import { users, subscribers, type User, type InsertUser, type Subscriber, type InsertSubscriber } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -9,56 +11,41 @@ export interface IStorage {
   getAllSubscribers(): Promise<Subscriber[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private subscribers: Map<number, Subscriber>;
-  private currentUserId: number;
-  private currentSubscriberId: number;
-
-  constructor() {
-    this.users = new Map();
-    this.subscribers = new Map();
-    this.currentUserId = 1;
-    this.currentSubscriberId = 1;
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.email === email,
-    );
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentUserId++;
-    const user: User = { ...insertUser, id, createdAt: new Date() };
-    this.users.set(id, user);
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
     return user;
   }
 
   async createSubscriber(insertSubscriber: InsertSubscriber): Promise<Subscriber> {
-    const id = this.currentSubscriberId++;
-    const subscriber: Subscriber = { 
-      ...insertSubscriber, 
-      id,
-      subscribedAt: new Date()
-    };
-    this.subscribers.set(id, subscriber);
+    const [subscriber] = await db
+      .insert(subscribers)
+      .values(insertSubscriber)
+      .returning();
     return subscriber;
   }
 
   async getSubscriberByEmail(email: string): Promise<Subscriber | undefined> {
-    return Array.from(this.subscribers.values()).find(
-      (subscriber) => subscriber.email === email,
-    );
+    const [subscriber] = await db.select().from(subscribers).where(eq(subscribers.email, email));
+    return subscriber || undefined;
   }
 
   async getAllSubscribers(): Promise<Subscriber[]> {
-    return Array.from(this.subscribers.values());
+    return await db.select().from(subscribers);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
