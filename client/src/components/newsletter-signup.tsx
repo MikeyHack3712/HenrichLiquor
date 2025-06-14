@@ -103,14 +103,14 @@ export default function NewsletterSignup() {
               <input
                 {...form.register("name")}
                 placeholder="Your Royal Name"
-                className="w-full px-6 py-4 bg-charcoal/70 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter relative z-40"
+                className="w-full px-6 py-4 bg-white/90 border border-royal-gold/30 rounded-lg text-black placeholder-gray-500 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter relative z-40"
                 style={{ pointerEvents: 'auto' }}
               />
               <input
                 {...form.register("email")}
                 type="email"
                 placeholder="Your Royal Email"
-                className="w-full px-6 py-4 bg-charcoal/70 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter relative z-40"
+                className="w-full px-6 py-4 bg-white/90 border border-royal-gold/30 rounded-lg text-black placeholder-gray-500 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter relative z-40"
                 style={{ pointerEvents: 'auto' }}
               />
             </div>

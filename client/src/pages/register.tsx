@@ -92,7 +92,7 @@ export default function Register() {
                 {...form.register("firstName")}
                 type="text"
                 id="firstName"
-                className="w-full px-4 py-3 bg-charcoal/70 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter"
+                className="w-full px-4 py-3 bg-white/90 border border-royal-gold/30 rounded-lg text-black placeholder-gray-500 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter"
                 placeholder="John"
               />
               {form.formState.errors.firstName && (
@@ -108,7 +108,7 @@ export default function Register() {
                 {...form.register("lastName")}
                 type="text"
                 id="lastName"
-                className="w-full px-4 py-3 bg-charcoal/70 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter"
+                className="w-full px-4 py-3 bg-white/90 border border-royal-gold/30 rounded-lg text-black placeholder-gray-500 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter"
                 placeholder="Doe"
               />
               {form.formState.errors.lastName && (
@@ -125,7 +125,7 @@ export default function Register() {
               {...form.register("email")}
               type="email"
               id="email"
-              className="w-full px-4 py-3 bg-charcoal/70 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter"
+              className="w-full px-4 py-3 bg-white/90 border border-royal-gold/30 rounded-lg text-black placeholder-gray-500 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter"
               placeholder="your.email@example.com"
             />
             {form.formState.errors.email && (
@@ -142,7 +142,7 @@ export default function Register() {
                 {...form.register("password")}
                 type={showPassword ? "text" : "password"}
                 id="password"
-                className="w-full px-4 py-3 pr-12 bg-charcoal/70 border border-royal-gold/30 rounded-lg text-white placeholder-gray-400 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter"
+                className="w-full px-4 py-3 pr-12 bg-white/90 border border-royal-gold/30 rounded-lg text-black placeholder-gray-500 focus:border-royal-gold focus:outline-none focus:ring-2 focus:ring-royal-gold/20 transition-all duration-300 font-inter"
                 placeholder="At least 6 characters"
               />
               <button
