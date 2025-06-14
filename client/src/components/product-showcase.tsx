@@ -122,7 +122,7 @@ export default function ProductShowcase() {
                   </div>
                   <a href="/preorder">
                     <button className="w-full bg-gold-gradient text-luxury-black py-3 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1">
-                      Preorder Now - $89.99
+                      Preorder Now - $49.99
                     </button>
                   </a>
                 </div>
