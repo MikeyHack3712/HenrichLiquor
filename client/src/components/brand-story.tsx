@@ -20,7 +20,7 @@ export default function BrandStory() {
             The <span className="text-royal-gold">Royal</span> Heritage
           </h2>
           <p className="font-inter text-xl text-gray-300 max-w-3xl mx-auto">
-            Born from the rich traditions of Haitian Kremas, Henrich Liquor embodies centuries of Caribbean excellence and royal craftsmanship.
+            Born from the rich traditions of Haitian Kremas, Krémétis embodies centuries of Caribbean excellence and royal craftsmanship.
           </p>
         </motion.div>
         
@@ -33,7 +33,7 @@ export default function BrandStory() {
           >
             <img 
               src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-              alt="Elegant glassware showcasing Henrich Liquor cream liquor" 
+              alt="Elegant glassware showcasing Krémétis cream liquor" 
               className="w-full rounded-2xl shadow-2xl" 
             />
           </motion.div>

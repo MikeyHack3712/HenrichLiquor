@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a luxury brand website for Henrich Liquor, a premium Haitian cream liqueur inspired by traditional Kremas. The application is built as a full-stack web application with a React frontend and Express.js backend, featuring a sophisticated design system and newsletter subscription functionality.
+This is a luxury brand website for Henrich Liquor, featuring their flagship product Krémétis, a premium Haitian cream liqueur inspired by traditional Kremas. The application is built as a full-stack web application with a React frontend and Express.js backend, featuring a sophisticated design system and newsletter subscription functionality.
 
 ## System Architecture
 
@@ -111,9 +111,9 @@ This is a luxury brand website for Henrich Liquor, a premium Haitian cream lique
 
 ## Changelog
 - June 14, 2025. Initial setup
-- June 14, 2025. Updated brand name from "Krémétis" to "Henrich Liquor" throughout application
+- June 14, 2025. Corrected brand hierarchy: Henrich Liquor is the brand name, Krémétis is the flagship product
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
-Brand name: Henrich Liquor (premium Haitian cream liqueur)
+Brand hierarchy: Henrich Liquor (brand) featuring Krémétis (flagship premium Haitian cream liqueur product)

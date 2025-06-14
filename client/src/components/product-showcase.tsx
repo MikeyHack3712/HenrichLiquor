@@ -47,7 +47,7 @@ export default function ProductShowcase() {
           transition={{ duration: 0.8 }}
         >
           <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-6">
-            Experience <span className="text-royal-gold">Henrich Liquor</span>
+            Experience <span className="text-royal-gold">Krémétis</span>
           </h2>
           <p className="font-inter text-xl text-gray-300 max-w-3xl mx-auto">
             Our flagship premium cream liqueur that defines luxury in every drop.

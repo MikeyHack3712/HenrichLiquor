@@ -44,7 +44,7 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <span className="text-white">Discover</span>
-            <span className="text-shine block">Henrich Liquor</span>
+            <span className="text-shine block">Krémétis</span>
           </motion.h1>
           
           <motion.p 
@@ -66,7 +66,7 @@ export default function HeroSection() {
               onClick={() => scrollToSection("product")}
               className="bg-gold-gradient text-luxury-black px-8 py-4 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1"
             >
-              Explore Henrich Liquor
+              Explore Krémétis
             </Button>
             <Button
               variant="outline"
