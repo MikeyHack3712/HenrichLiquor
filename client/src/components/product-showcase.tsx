@@ -46,11 +46,14 @@ export default function ProductShowcase() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.8 }}
         >
+          <div className="inline-block bg-royal-gold text-luxury-black px-6 py-2 rounded-full font-inter font-semibold text-sm mb-4">
+            COMING SOON
+          </div>
           <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-6">
-            Experience <span className="text-royal-gold">Krémétis</span>
+            Preorder <span className="text-royal-gold">Krémétis</span>
           </h2>
           <p className="font-inter text-xl text-gray-300 max-w-3xl mx-auto">
-            Our flagship premium cream liqueur that defines luxury in every drop.
+            Be among the first to experience our flagship premium cream liqueur. Reserve your bottle today.
           </p>
         </motion.div>
         
@@ -100,19 +103,41 @@ export default function ProductShowcase() {
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.8, delay: 0.7 }}
             >
-              <h3 className="font-playfair text-3xl font-semibold text-white mb-4">Product Details</h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                {productDetails.map((detail, index) => (
-                  <motion.div 
-                    key={detail.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ duration: 0.6, delay: 0.9 + index * 0.1 }}
-                  >
-                    <div className="text-2xl font-bold text-royal-gold">{detail.value}</div>
-                    <div className="text-gray-300 font-inter">{detail.label}</div>
-                  </motion.div>
-                ))}
+              <h3 className="font-playfair text-3xl font-semibold text-white mb-6">Reserve Your Bottle</h3>
+              <div className="space-y-6">
+                <div className="bg-luxury-black/30 rounded-lg p-6 border border-royal-gold/20">
+                  <div className="flex justify-between items-center mb-4">
+                    <div>
+                      <h4 className="font-playfair text-xl text-white">Krémétis Premium Edition</h4>
+                      <p className="text-gray-300 text-sm">750ml | 15% ABV | Limited First Release</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-royal-gold">$89.99</div>
+                      <div className="text-gray-400 text-sm line-through">$109.99</div>
+                    </div>
+                  </div>
+                  <div className="text-sm text-gray-300 mb-4">
+                    Expected delivery: Spring 2025
+                  </div>
+                  <button className="w-full bg-gold-gradient text-luxury-black py-3 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1">
+                    Preorder Now - $89.99
+                  </button>
+                </div>
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm">
+                  {productDetails.map((detail, index) => (
+                    <motion.div 
+                      key={detail.label}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                      transition={{ duration: 0.6, delay: 0.9 + index * 0.1 }}
+                      className="text-center"
+                    >
+                      <div className="text-lg font-bold text-royal-gold">{detail.value}</div>
+                      <div className="text-gray-300 font-inter">{detail.label}</div>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </div>

@@ -66,7 +66,7 @@ export default function HeroSection() {
               onClick={() => scrollToSection("product")}
               className="bg-gold-gradient text-luxury-black px-8 py-4 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1"
             >
-              Explore Krémétis
+              Preorder Krémétis
             </Button>
             <Button
               variant="outline"

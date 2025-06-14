@@ -1,4 +1,4 @@
-import { users, subscribers, type User, type InsertUser, type Subscriber, type InsertSubscriber } from "@shared/schema";
+import { users, subscribers, preorders, type User, type InsertUser, type Subscriber, type InsertSubscriber, type Preorder, type InsertPreorder } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -9,6 +9,9 @@ export interface IStorage {
   createSubscriber(subscriber: InsertSubscriber): Promise<Subscriber>;
   getSubscriberByEmail(email: string): Promise<Subscriber | undefined>;
   getAllSubscribers(): Promise<Subscriber[]>;
+  createPreorder(preorder: InsertPreorder): Promise<Preorder>;
+  getAllPreorders(): Promise<Preorder[]>;
+  getPreordersByEmail(email: string): Promise<Preorder[]>;
 }
 
 export class DatabaseStorage implements IStorage {
