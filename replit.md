@@ -1,0 +1,117 @@
+# Krémétis - Premium Haitian Cream Liqueur Website
+
+## Overview
+
+This is a luxury brand website for Krémétis, a premium Haitian cream liqueur inspired by traditional Kremas. The application is built as a full-stack web application with a React frontend and Express.js backend, featuring a sophisticated design system and newsletter subscription functionality.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter for client-side routing
+- **UI Framework**: Radix UI components with shadcn/ui
+- **Styling**: Tailwind CSS with custom luxury color palette
+- **Animations**: Framer Motion for smooth interactions
+- **State Management**: TanStack Query for server state management
+- **Forms**: React Hook Form with Zod validation
+- **Build Tool**: Vite with custom configuration
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js
+- **Language**: TypeScript with ES modules
+- **API Design**: RESTful API endpoints
+- **Development**: Hot reload with tsx and Vite integration
+- **Production**: Compiled with esbuild for optimal performance
+
+### Database & Storage
+- **ORM**: Drizzle ORM with PostgreSQL dialect
+- **Schema**: Type-safe database schemas with Zod validation
+- **Provider**: Neon Database (serverless PostgreSQL)
+- **Development Storage**: In-memory storage for development
+- **Migrations**: Drizzle Kit for schema management
+
+## Key Components
+
+### Core Pages
+- **Home Page**: Single-page application with multiple sections
+  - Hero section with luxury branding
+  - Brand story with animated elements
+  - Product showcase with tasting notes
+  - Video gallery for brand content
+  - Newsletter signup form
+  - Contact information footer
+
+### UI System
+- **Design Language**: Luxury-focused with royal gold accents
+- **Typography**: Custom font stack (Playfair Display, Inter, Cormorant Garamond)
+- **Color Palette**: Royal gold, champagne, deep burgundy, luxury black
+- **Components**: Complete shadcn/ui component library
+- **Responsive Design**: Mobile-first approach with breakpoint considerations
+
+### Newsletter System
+- **Subscription Management**: Email collection with validation
+- **Duplicate Prevention**: Email uniqueness validation
+- **User Feedback**: Toast notifications for success/error states
+- **Subscriber Analytics**: Count tracking for display
+
+## Data Flow
+
+### Newsletter Subscription Flow
+1. User enters name and email in newsletter form
+2. Client-side validation using Zod schemas
+3. API request to `/api/subscribe` endpoint
+4. Server validates data and checks for duplicates
+5. Subscriber record created in database
+6. Success/error response sent to client
+7. Toast notification displayed to user
+
+### Data Validation
+- **Shared Schemas**: Zod schemas in `/shared/schema.ts` for type safety
+- **Client Validation**: Real-time form validation with React Hook Form
+- **Server Validation**: API endpoint validation with error handling
+- **Type Safety**: End-to-end TypeScript coverage
+
+## External Dependencies
+
+### Core Libraries
+- **UI Framework**: Radix UI primitives with shadcn/ui styling
+- **Animation**: Framer Motion for sophisticated animations
+- **Database**: Neon Database with Drizzle ORM
+- **Form Handling**: React Hook Form with Hookform resolvers
+- **Validation**: Zod for schema validation
+- **HTTP Client**: TanStack Query for API state management
+
+### Development Tools
+- **Build System**: Vite with React plugin
+- **TypeScript**: Strict configuration with path mapping
+- **Linting**: Implicit through development setup
+- **Development**: tsx for TypeScript execution
+
+## Deployment Strategy
+
+### Replit Configuration
+- **Environment**: Node.js 20, Web, PostgreSQL 16
+- **Development**: `npm run dev` for local development
+- **Production Build**: `npm run build` compiles both frontend and backend
+- **Production Server**: `npm run start` runs compiled application
+- **Port Configuration**: Internal port 5000, external port 80
+- **Auto-scaling**: Configured for automatic scaling deployment
+
+### Build Process
+1. Frontend build with Vite (outputs to `dist/public`)
+2. Backend build with esbuild (outputs to `dist`)
+3. Static file serving in production
+4. Environment-specific configurations
+
+### Database Setup
+- **Development**: In-memory storage for rapid development
+- **Production**: PostgreSQL via Neon Database
+- **Schema Management**: Drizzle migrations with `npm run db:push`
+- **Connection**: Environment variable-based configuration
+
+## Changelog
+- June 14, 2025. Initial setup
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
