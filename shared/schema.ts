@@ -81,6 +81,7 @@ export const insertPreorderSchema = createInsertSchema(preorders).omit({
   id: true,
   status: true,
   createdAt: true,
+  totalAmount: true, // Calculated server-side
 });
 
 export const insertBottleCodeSchema = createInsertSchema(bottleCodes).omit({

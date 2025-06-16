@@ -206,7 +206,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertPreorderSchema.parse(req.body);
       
       // Calculate total amount based on quantity
-      const basePrice = 89.99;
+      const basePrice = 49.99;
       const totalAmount = (basePrice * validatedData.quantity).toFixed(2);
       
       const preorderData = {
