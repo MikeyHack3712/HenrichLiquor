@@ -24,9 +24,9 @@ export default function Footer() {
   ];
 
   const contactInfo = [
-    { icon: Mail, text: "info@henrichliquor.com" },
-    { icon: Phone, text: "+1 (555) ROYAL-01" },
-    { icon: MapPin, text: "Port-au-Prince, Haiti" }
+    { icon: Mail, text: "general@henrichliquor.com" },
+    { icon: Phone, text: "+1 (213) 649-3133" },
+    { icon: MapPin, text: "Los Angeles, CA" }
   ];
 
   return (
