@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import bcrypt from "bcryptjs";
 import session from "express-session";
 import { loginSchema, registerSchema } from "@shared/schema";
-import { insertSubscriberSchema, insertPreorderSchema } from "@shared/schema";
+import { insertSubscriberSchema, insertPreorderSchema, codeRedemptionSchema } from "@shared/schema";
 import { z } from "zod";
 
 // Extend Express Request type to include session
@@ -221,6 +221,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ preorders });
     } catch (error) {
       res.status(500).json({ message: "Failed to get preorders." });
+    }
+  });
+
+  // Bottle code redemption endpoint
+  app.post("/api/bottle-codes/redeem", async (req, res) => {
+    try {
+      const validatedData = codeRedemptionSchema.parse(req.body);
+      
+      const result = await storage.redeemBottleCode(validatedData.code, validatedData);
+      
+      if (result.success) {
+        res.status(200).json({
+          success: true,
+          message: result.message,
+          prize: {
+            type: result.prize?.prizeType,
+            value: result.prize?.prizeValue,
+            description: result.prize?.prizeDescription
+          }
+        });
+      } else {
+        res.status(400).json({
+          success: false,
+          message: result.message
+        });
+      }
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          success: false,
+          message: "Please fill in all required fields correctly.",
+          errors: error.errors
+        });
+      }
+      res.status(500).json({ 
+        success: false,
+        message: "Failed to process bottle code. Please try again." 
+      });
+    }
+  });
+
+  // Get user's redemption history
+  app.get("/api/bottle-codes/redemptions/:email", async (req, res) => {
+    try {
+      const { email } = req.params;
+      const redemptions = await storage.getUserRedemptions(email);
+      res.json({ redemptions });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get redemption history." });
     }
   });
 

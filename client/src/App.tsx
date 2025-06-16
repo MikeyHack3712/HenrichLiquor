@@ -7,6 +7,7 @@ import Home from "@/pages/home";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Preorder from "@/pages/preorder";
+import BottleCode from "@/pages/bottle-code";
 import NotFound from "@/pages/not-found";
 
 function Router() {
