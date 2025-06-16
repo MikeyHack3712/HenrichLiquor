@@ -3,6 +3,7 @@ import HeroSection from "@/components/hero-section";
 import BrandStory from "@/components/brand-story";
 import ProductShowcase from "@/components/product-showcase";
 import DigitalTastingRoom from "@/components/digital-tasting-room";
+import BottleCodeSection from "@/components/bottle-code-section";
 import VideoGallery from "@/components/video-gallery";
 import NewsletterSignup from "@/components/newsletter-signup";
 import Footer from "@/components/footer";
@@ -15,6 +16,7 @@ export default function Home() {
       <BrandStory />
       <ProductShowcase />
       <DigitalTastingRoom />
+      <BottleCodeSection />
       <VideoGallery />
       <NewsletterSignup />
       <Footer />
