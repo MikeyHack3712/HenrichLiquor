@@ -67,6 +67,18 @@ export default function Navigation() {
               </motion.button>
             ))}
             
+            {/* Bottle Code Link for other pages */}
+            {location !== "/" && (
+              <Link href="/bottle-code">
+                <Button
+                  variant="ghost"
+                  className="text-white hover:text-royal-gold transition-colors duration-300 font-inter"
+                >
+                  Bottle Code
+                </Button>
+              </Link>
+            )}
+            
             {/* Authentication Controls */}
             <div className="flex items-center space-x-4">
               {isAuthenticated ? (

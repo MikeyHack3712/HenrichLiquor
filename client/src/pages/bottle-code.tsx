@@ -39,7 +39,19 @@ export default function BottleCode() {
 
   const redeemCodeMutation = useMutation({
     mutationFn: async (data: CodeRedemptionForm) => {
-      const response = await apiRequest("POST", "/api/bottle-codes/redeem", data);
+      const response = await fetch("/api/bottle-codes/redeem", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+        credentials: "include",
+      });
+      
+      if (!response.ok) {
+        throw new Error("Failed to redeem code");
+      }
+      
       return await response.json() as RedemptionResult;
     },
     onSuccess: (data) => {

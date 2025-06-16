@@ -17,6 +17,7 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/preorder" component={Preorder} />
+      <Route path="/bottle-code" component={BottleCode} />
       <Route component={NotFound} />
     </Switch>
   );
