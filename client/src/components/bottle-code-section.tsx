@@ -151,11 +151,11 @@ export default function BottleCodeSection() {
           <div className="inline-block bg-gray-900/50 border border-gray-700 rounded-lg p-6">
             <h4 className="font-semibold text-white mb-3">Test Codes (Demo Only)</h4>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-2 text-sm">
-              <code className="bg-royal-gold/10 text-royal-gold px-2 py-1 rounded">HENRICH2025</code>
-              <code className="bg-blue-500/10 text-blue-400 px-2 py-1 rounded">ROYAL001</code>
-              <code className="bg-yellow-500/10 text-yellow-400 px-2 py-1 rounded">GRAND777</code>
-              <code className="bg-green-500/10 text-green-400 px-2 py-1 rounded">LUCKY123</code>
-              <code className="bg-gray-500/10 text-gray-400 px-2 py-1 rounded">NOWIN999</code>
+              <code className="bg-royal-gold/10 text-royal-gold px-2 py-1 rounded">FRESH2025</code>
+              <code className="bg-blue-500/10 text-blue-400 px-2 py-1 rounded">ROYAL2025</code>
+              <code className="bg-yellow-500/10 text-yellow-400 px-2 py-1 rounded">VIPX777</code>
+              <code className="bg-green-500/10 text-green-400 px-2 py-1 rounded">SAVE15</code>
+              <code className="bg-gray-500/10 text-gray-400 px-2 py-1 rounded">TRYAGAIN</code>
             </div>
             <p className="text-xs text-gray-500 mt-2">Use these codes to test the verification system</p>
           </div>

@@ -161,7 +161,7 @@ export default function BottleCode() {
                             <FormControl>
                               <Input
                                 placeholder="Enter your bottle code"
-                                className="bg-luxury-black/50 border-gray-600 text-white placeholder:text-gray-400"
+                                className="bg-white/10 border-gray-600 text-white placeholder:text-gray-400 focus:bg-white/20 focus:border-royal-gold"
                                 {...field}
                               />
                             </FormControl>
@@ -180,7 +180,7 @@ export default function BottleCode() {
                               <FormControl>
                                 <Input
                                   placeholder="First name"
-                                  className="bg-luxury-black/50 border-gray-600 text-white placeholder:text-gray-400"
+                                  className="bg-white/10 border-gray-600 text-white placeholder:text-gray-400 focus:bg-white/20 focus:border-royal-gold"
                                   {...field}
                                 />
                               </FormControl>
@@ -198,7 +198,7 @@ export default function BottleCode() {
                               <FormControl>
                                 <Input
                                   placeholder="Last name"
-                                  className="bg-luxury-black/50 border-gray-600 text-white placeholder:text-gray-400"
+                                  className="bg-white/10 border-gray-600 text-white placeholder:text-gray-400 focus:bg-white/20 focus:border-royal-gold"
                                   {...field}
                                 />
                               </FormControl>
@@ -218,7 +218,7 @@ export default function BottleCode() {
                               <Input
                                 type="email"
                                 placeholder="your@email.com"
-                                className="bg-luxury-black/50 border-gray-600 text-white placeholder:text-gray-400"
+                                className="bg-white/10 border-gray-600 text-white placeholder:text-gray-400 focus:bg-white/20 focus:border-royal-gold"
                                 {...field}
                               />
                             </FormControl>
