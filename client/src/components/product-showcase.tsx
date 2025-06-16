@@ -120,11 +120,18 @@ export default function ProductShowcase() {
                   <div className="text-sm text-gray-300 mb-4">
                     Expected delivery: Summer 2025
                   </div>
-                  <a href="/preorder">
-                    <button className="w-full bg-gold-gradient text-luxury-black py-3 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1">
-                      Preorder Now - $49.99
-                    </button>
-                  </a>
+                  <div className="space-y-3">
+                    <a href="/product">
+                      <button className="w-full bg-royal-gold/20 border border-royal-gold text-royal-gold py-3 rounded-lg font-inter font-semibold hover:bg-royal-gold hover:text-luxury-black transition-all duration-300 transform hover:-translate-y-1">
+                        View Product Details
+                      </button>
+                    </a>
+                    <a href="/preorder">
+                      <button className="w-full bg-gold-gradient text-luxury-black py-3 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1">
+                        Preorder Now - $49.99
+                      </button>
+                    </a>
+                  </div>
                 </div>
                 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm">

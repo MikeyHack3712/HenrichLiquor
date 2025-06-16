@@ -138,6 +138,7 @@ This is a luxury brand website for Henrich Liquor, featuring their flagship prod
 - June 16, 2025. Optimized website performance for 1000+ daily visitors with gzip compression, rate limiting, PostgreSQL session storage, API response caching, and HTTP cache headers for static assets
 - June 16, 2025. Updated expected delivery timeline from Spring 2025 to Summer 2025 across product showcase and preorder pages
 - June 16, 2025. Updated contact information: email to general@henrichliquor.com, phone to (213) 649-3133, and location to Los Angeles, CA
+- June 16, 2025. Added dedicated product page with comprehensive Krémétis details, specifications, tasting notes, and enhanced navigation from main product showcase
 
 ## User Preferences
 

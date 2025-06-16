@@ -7,6 +7,7 @@ import Home from "@/pages/home";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Preorder from "@/pages/preorder";
+import Product from "@/pages/product";
 import BottleCode from "@/pages/bottle-code";
 import NotFound from "@/pages/not-found";
 
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/preorder" component={Preorder} />
+      <Route path="/product" component={Product} />
       <Route path="/bottle-code" component={BottleCode} />
       <Route component={NotFound} />
     </Switch>
