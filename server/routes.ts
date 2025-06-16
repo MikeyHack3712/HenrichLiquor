@@ -176,11 +176,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get subscribers count for display
+  // Get subscribers count for display with caching
+  let subscriberCountCache: { count: number; lastUpdated: number } | null = null;
+  const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+  
   app.get("/api/subscribers/count", async (req, res) => {
     try {
+      const now = Date.now();
+      
+      // Return cached data if still valid
+      if (subscriberCountCache && (now - subscriberCountCache.lastUpdated) < CACHE_DURATION) {
+        return res.json({ count: subscriberCountCache.count });
+      }
+      
+      // Fetch fresh data and update cache
       const subscribers = await storage.getAllSubscribers();
-      res.json({ count: subscribers.length });
+      const count = subscribers.length;
+      subscriberCountCache = { count, lastUpdated: now };
+      
+      res.json({ count });
     } catch (error) {
       res.status(500).json({ message: "Failed to get subscriber count." });
     }

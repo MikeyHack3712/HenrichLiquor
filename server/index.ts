@@ -35,10 +35,23 @@ app.use("/api/auth/", authLimiter);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: false, limit: '10mb' }));
 
+// Performance middleware
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
   let capturedJsonResponse: Record<string, any> | undefined = undefined;
+
+  // Set caching headers for static assets
+  if (path.match(/\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$/)) {
+    res.set('Cache-Control', 'public, max-age=86400'); // 24 hours for static assets
+  } else if (path.startsWith('/api/')) {
+    // Short cache for API responses that don't change often
+    if (path === '/api/subscribers/count') {
+      res.set('Cache-Control', 'public, max-age=300'); // 5 minutes
+    } else {
+      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    }
+  }
 
   const originalResJson = res.json;
   res.json = function (bodyJson, ...args) {
