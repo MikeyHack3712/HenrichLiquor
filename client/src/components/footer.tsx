@@ -1,4 +1,4 @@
-import { Crown, Mail, Phone, MapPin } from "lucide-react";
+import { Crown, Mail, Phone, MapPin, AtSign } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Footer() {
@@ -24,7 +24,7 @@ export default function Footer() {
   ];
 
   const contactInfo = [
-    { icon: Mail, text: "general@henrichliquor.com" },
+    { icon: AtSign, text: "general@henrichliquor.com" },
     { icon: Phone, text: "+1 (213) 649-3133" },
     { icon: MapPin, text: "Los Angeles, CA" }
   ];
