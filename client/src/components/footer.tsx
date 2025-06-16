@@ -106,7 +106,7 @@ export default function Footer() {
                       href={`mailto:${contact.text}`}
                       className="flex items-center hover:text-royal-gold transition-colors duration-300 cursor-pointer"
                     >
-                      <contact.icon className="text-royal-gold mr-2 w-4 h-4" />
+                      <contact.icon className="text-royal-gold mr-3 w-5 h-5" />
                       {contact.text}
                     </a>
                   );
@@ -117,14 +117,14 @@ export default function Footer() {
                       href={`tel:${contact.text.replace(/[^\d]/g, '')}`}
                       className="flex items-center hover:text-royal-gold transition-colors duration-300 cursor-pointer"
                     >
-                      <contact.icon className="text-royal-gold mr-2 w-4 h-4" />
+                      <contact.icon className="text-royal-gold mr-3 w-5 h-5" />
                       {contact.text}
                     </a>
                   );
                 } else {
                   return (
                     <p key={index} className="flex items-center">
-                      <contact.icon className="text-royal-gold mr-2 w-4 h-4" />
+                      <contact.icon className="text-royal-gold mr-3 w-5 h-5" />
                       {contact.text}
                     </p>
                   );
