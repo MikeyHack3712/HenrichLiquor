@@ -136,6 +136,7 @@ This is a luxury brand website for Henrich Liquor, featuring their flagship prod
 - June 16, 2025. Implemented complete bottle code verification system with PostgreSQL backend, prize redemption functionality, and interactive frontend interface with sample test codes
 - June 16, 2025. Fixed database connection issues by switching from WebSocket to HTTP-based Neon connection for better reliability
 - June 16, 2025. Optimized website performance for 1000+ daily visitors with gzip compression, rate limiting, PostgreSQL session storage, API response caching, and HTTP cache headers for static assets
+- June 16, 2025. Updated expected delivery timeline from Spring 2025 to Summer 2025 across product showcase and preorder pages
 
 ## User Preferences
 

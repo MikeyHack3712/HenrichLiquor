@@ -118,7 +118,7 @@ export default function ProductShowcase() {
                     </div>
                   </div>
                   <div className="text-sm text-gray-300 mb-4">
-                    Expected delivery: Spring 2025
+                    Expected delivery: Summer 2025
                   </div>
                   <a href="/preorder">
                     <button className="w-full bg-gold-gradient text-luxury-black py-3 rounded-lg font-inter font-semibold hover:shadow-lg hover:shadow-royal-gold/25 transition-all duration-300 transform hover:-translate-y-1">
