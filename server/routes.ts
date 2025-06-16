@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import bcrypt from "bcryptjs";
 import session from "express-session";
+import ConnectPgSimple from "connect-pg-simple";
+import { pool } from "./db";
 import { loginSchema, registerSchema } from "@shared/schema";
 import { insertSubscriberSchema, insertPreorderSchema, codeRedemptionSchema } from "@shared/schema";
 import { z } from "zod";
@@ -24,16 +26,24 @@ const requireAuth = (req: any, res: any, next: any) => {
 };
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Session configuration
+  // Configure PostgreSQL session store
+  const PgSession = ConnectPgSimple(session);
+  
+  // Session configuration with PostgreSQL storage
   app.use(session({
+    store: new PgSession({
+      pool: pool,
+      tableName: 'session',
+      createTableIfMissing: true,
+    }),
     secret: process.env.SESSION_SECRET || 'henrich-liquor-secret-key',
     resave: false,
     saveUninitialized: false,
     cookie: {
-      secure: process.env.NODE_ENV === 'production', // Use HTTPS in production
+      secure: process.env.NODE_ENV === 'production',
       httpOnly: true,
       maxAge: 24 * 60 * 60 * 1000, // 24 hours
-      sameSite: 'lax', // Allow cross-site requests for public access
+      sameSite: 'lax',
     },
   }));
   // Register endpoint
