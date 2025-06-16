@@ -95,12 +95,41 @@ export default function Footer() {
           >
             <h3 className="font-playfair text-xl font-semibold text-white mb-4">Contact</h3>
             <div className="space-y-2 font-inter text-gray-300">
-              {contactInfo.map((contact, index) => (
-                <p key={index} className="flex items-center">
-                  <contact.icon className="text-royal-gold mr-2 w-4 h-4" />
-                  {contact.text}
-                </p>
-              ))}
+              {contactInfo.map((contact, index) => {
+                const isEmail = contact.text.includes('@');
+                const isPhone = contact.text.includes('(');
+                
+                if (isEmail) {
+                  return (
+                    <a 
+                      key={index} 
+                      href={`mailto:${contact.text}`}
+                      className="flex items-center hover:text-royal-gold transition-colors duration-300 cursor-pointer"
+                    >
+                      <contact.icon className="text-royal-gold mr-2 w-4 h-4" />
+                      {contact.text}
+                    </a>
+                  );
+                } else if (isPhone) {
+                  return (
+                    <a 
+                      key={index} 
+                      href={`tel:${contact.text.replace(/[^\d]/g, '')}`}
+                      className="flex items-center hover:text-royal-gold transition-colors duration-300 cursor-pointer"
+                    >
+                      <contact.icon className="text-royal-gold mr-2 w-4 h-4" />
+                      {contact.text}
+                    </a>
+                  );
+                } else {
+                  return (
+                    <p key={index} className="flex items-center">
+                      <contact.icon className="text-royal-gold mr-2 w-4 h-4" />
+                      {contact.text}
+                    </p>
+                  );
+                }
+              })}
             </div>
           </motion.div>
         </div>
