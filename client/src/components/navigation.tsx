@@ -106,7 +106,7 @@ export default function Navigation() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="border-royal-gold/30 text-white hover:bg-royal-gold hover:text-luxury-black transition-all duration-300"
+                      className="border-royal-gold text-royal-gold hover:bg-royal-gold hover:text-luxury-black transition-all duration-300 font-medium"
                     >
                       Sign In
                     </Button>
@@ -190,7 +190,7 @@ export default function Navigation() {
                         onClick={() => setIsMobileMenuOpen(false)}
                         variant="outline"
                         size="sm"
-                        className="w-full border-royal-gold/30 text-white hover:bg-royal-gold hover:text-luxury-black transition-all duration-300"
+                        className="w-full border-royal-gold text-royal-gold hover:bg-royal-gold hover:text-luxury-black transition-all duration-300 font-medium"
                       >
                         Sign In
                       </Button>
