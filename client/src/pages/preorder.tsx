@@ -101,7 +101,7 @@ export default function Preorder() {
               Preorder <span className="text-royal-gold">Krémétis</span>
             </h1>
             <p className="font-inter text-xl text-gray-300 max-w-2xl mx-auto">
-              Reserve your bottle of the first Royal dairy-free cream liqueur. Be among the first to experience revolutionary Haitian heritage.
+              Inspired by Henri Christophe's unshakeable spirit, Krémétis is more than a liqueur—it's a liquid symbol of resilience. Reserve your bottle and join a legacy of freedom and cultural pride.
             </p>
           </div>
 

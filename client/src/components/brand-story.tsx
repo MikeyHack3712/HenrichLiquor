@@ -17,10 +17,10 @@ export default function BrandStory() {
           transition={{ duration: 0.8 }}
         >
           <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-6">
-            The <span className="text-royal-gold">Revolutionary</span> Heritage
+            Forged in the Spirit of <span className="text-royal-gold">Henri Christophe</span>
           </h2>
           <p className="font-inter text-xl text-gray-300 max-w-3xl mx-auto">
-            Born from the rich traditions of Haitian Kremas, Krémétis revolutionizes centuries of Caribbean excellence with the world's first dairy-free coconut cream liqueur - inclusive luxury for everyone.
+            Henri Christophe built the Citadel—an unshakeable fortress symbolizing Haiti's freedom and the resilience of a people who refused to be broken. HenRichLiquor carries this same spirit forward, honoring cultural heritage through Krémétis, our modern reimagining of traditional Kremas.
           </p>
         </motion.div>
         
@@ -48,18 +48,18 @@ export default function BrandStory() {
               {[
                 {
                   icon: Crown,
-                  title: "Revolutionary Heritage",
-                  description: "Honoring authentic Haitian Kremas tradition while breaking barriers with the world's first dairy-free coconut cream liqueur."
+                  title: "Legacy of Freedom",
+                  description: "Henri Christophe defended Haiti's independence with unwavering strength. We honor that legacy by celebrating Haitian tradition through Krémétis—a taste of heritage reborn."
                 },
                 {
                   icon: Gem,
-                  title: "Inclusive Luxury",
-                  description: "Premium Caribbean rum, rich coconut cream, and authentic spices create a royal experience for vegans and lactose-intolerant alike."
+                  title: "Symbol of Resilience",
+                  description: "Just as the Citadel stood unshakeable, HenRichLiquor embodies the resilience and pride of a culture that refused to surrender its spirit."
                 },
                 {
                   icon: Star,
-                  title: "For Everyone",
-                  description: "True luxury means everyone can enjoy heritage. Your crown was never lost, and now everyone can claim it."
+                  title: "Cultural Rebirth",
+                  description: "We create a new legacy while honoring the past. Krémétis reimagines traditional Kremas with the same visionary spirit that built a nation."
                 }
               ].map((item, index) => (
                 <motion.div 

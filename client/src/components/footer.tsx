@@ -45,7 +45,7 @@ export default function Footer() {
               <span className="font-playfair text-3xl font-bold text-white">Henrich Liquor</span>
             </div>
             <p className="font-inter text-gray-300 mb-6 max-w-md">
-              Crafting premium cream liqueurs that remind you of your royal heritage. Your crown was never buried—just forgotten.
+              Honoring Henri Christophe's legacy of freedom and resilience. More than a liquor company—we are a symbol of cultural heritage and the unbreakable spirit of a nation.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map((social, index) => (

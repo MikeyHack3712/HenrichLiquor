@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a luxury brand website for Henrich Liquor, featuring their flagship product Krémétis, a premium Haitian cream liqueur inspired by traditional Kremas. The application is built as a full-stack web application with a React frontend and Express.js backend, featuring a sophisticated design system, newsletter subscription functionality, and complete user authentication system.
+This is a luxury brand website for Henrich Liquor (HenRichLiquor), inspired by Henri Christophe—the Haitian king who built the Citadel and defended Haiti's independence. The brand positions itself as more than a liquor company: a liquid symbol of resilience and cultural heritage. Krémétis, the flagship product, is a premium Haitian cream liqueur reimagining traditional Kremas with modern dairy-free coconut cream. The application is built as a full-stack web application with a React frontend and Express.js backend, featuring a sophisticated design system, newsletter subscription functionality, and complete user authentication system.
 
 ## System Architecture
 
@@ -139,9 +139,11 @@ This is a luxury brand website for Henrich Liquor, featuring their flagship prod
 - June 16, 2025. Updated expected delivery timeline from Spring 2025 to Summer 2025 across product showcase and preorder pages
 - June 16, 2025. Updated contact information: email to general@henrichliquor.com, phone to (213) 649-3133, and location to Los Angeles, CA
 - June 16, 2025. Added dedicated product page with comprehensive Krémétis details, specifications, tasting notes, and enhanced navigation from main product showcase
+- October 11, 2025. Major brand reposition: Emphasized Henri Christophe as brand inspiration - HenRichLiquor now positioned as "liquid symbol of resilience" honoring the Haitian king who built the Citadel and defended independence. Updated all website content (hero, brand story, product pages, footer) to reflect this cultural heritage narrative while keeping Krémétis as the flagship product representing "heritage reborn"
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
-Brand hierarchy: Henrich Liquor (brand) featuring Krémétis (flagship premium Haitian cream liqueur product)
+Brand positioning: HenRichLiquor is inspired by Henri Christophe, the Haitian king who built the Citadel and defended Haiti's independence. The brand is more than a liquor company—it's a liquid symbol of resilience and cultural heritage. Krémétis (flagship product) reimagines traditional Haitian Kremas as "heritage reborn" with modern dairy-free coconut cream.
+Tone: Premium yet soulful, evoking pride, luxury, and strength while honoring the past and creating a new legacy.
 Authentication system: Full customer registration and login functionality with PostgreSQL backend

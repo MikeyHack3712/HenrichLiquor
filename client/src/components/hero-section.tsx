@@ -33,7 +33,7 @@ export default function HeroSection() {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <Crown className="text-royal-gold text-4xl mr-4" />
-              <span className="font-cormorant text-xl text-champagne">Dairy-Free Premium Liqueur</span>
+              <span className="font-cormorant text-xl text-champagne">Inspired by Henri Christophe</span>
             </motion.div>
             
             <motion.h1 
@@ -42,8 +42,8 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <span className="text-white">Discover</span>
-              <span className="text-shine block">Krémétis</span>
+              <span className="text-white">The Liquid Symbol</span>
+              <span className="text-shine block">of Resilience</span>
             </motion.h1>
             
             <motion.p 
@@ -52,7 +52,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              Krémétis is not just a drink — it's a revolution. The first Royal dairy-free cream liqueur, reimagining Haitian Kremas for everyone. Vegan, lactose-free, and unapologetically royal. A drink for literally everyone who enjoys classic flavors with culture and deep history. Your crown was never lost… only waiting to be claimed.
+              HenRichLiquor honors Henri Christophe—the Haitian king who built the Citadel and defended a nation's right to independence. More than a liquor company, we are a celebration of cultural heritage and the unbreakable spirit of freedom. Krémétis, our flagship creation, reimagines traditional Kremas with the same revolutionary pride that shaped a nation.
             </motion.p>
             
             <motion.div 

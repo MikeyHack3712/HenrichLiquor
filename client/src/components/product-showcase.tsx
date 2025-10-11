@@ -20,8 +20,8 @@ export default function ProductShowcase() {
       description: "Long, luxurious finish with warming spices, coconut sweetness, and Haitian heritage"
     },
     {
-      category: "Revolutionary",
-      description: "First Royal dairy-free cream liqueur - inclusive luxury for vegans and lactose-intolerant"
+      category: "Heritage",
+      description: "Reimagining traditional Haitian Kremas with the revolutionary spirit of Henri Christophe—dairy-free luxury for all"
     }
   ];
 
@@ -50,10 +50,10 @@ export default function ProductShowcase() {
             COMING SOON
           </div>
           <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-6">
-            Preorder <span className="text-royal-gold">Krémétis</span>
+            <span className="text-royal-gold">Krémétis</span> — Heritage Reborn
           </h2>
           <p className="font-inter text-xl text-gray-300 max-w-3xl mx-auto">
-            Be among the first to experience the world's first dairy-free coconut cream liqueur. Revolutionary taste, inclusive luxury.
+            A modern reimagining of traditional Haitian Kremas, crafted with the same pride and strength that built the Citadel. Dairy-free luxury honoring our past, creating our future.
           </p>
         </motion.div>
         

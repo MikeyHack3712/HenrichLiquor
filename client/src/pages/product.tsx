@@ -12,8 +12,8 @@ export default function Product() {
     },
     {
       icon: Crown,
-      title: "Royal Heritage",
-      description: "Inspired by traditional Haitian Kremas with a modern twist"
+      title: "Legacy of Henri Christophe",
+      description: "Honoring the king who defended Haiti's independence through resilient cultural heritage"
     },
     {
       icon: Award,
@@ -68,8 +68,8 @@ export default function Product() {
             <span className="text-royal-gold">Krémétis</span> Premium
           </h1>
           <p className="font-inter text-xl text-gray-300 max-w-3xl mx-auto">
-            Experience the revolutionary taste of the world's first dairy-free coconut cream liqueur. 
-            Where Haitian heritage meets modern luxury.
+            Inspired by Henri Christophe, the king who built the Citadel and defended Haiti's independence. 
+            A liquid symbol of resilience honoring cultural heritage through modern dairy-free luxury.
           </p>
         </motion.div>
 
@@ -105,10 +105,10 @@ export default function Product() {
             <div>
               <h2 className="font-playfair text-3xl font-bold text-white mb-4">Product Details</h2>
               <p className="font-inter text-gray-300 text-lg leading-relaxed">
-                Krémétis represents a breakthrough in luxury spirits. Our master distillers have created 
-                the first royal dairy-free cream liqueur that doesn't compromise on taste or texture. 
-                Using premium coconut cream and traditional Haitian spicing techniques, we've crafted 
-                a truly inclusive luxury experience.
+                HenRichLiquor honors Henri Christophe's legacy of freedom and resilience. Just as the king 
+                built the Citadel with unshakeable strength, Krémétis stands as our modern fortress—
+                reimagining traditional Haitian Kremas with revolutionary dairy-free coconut cream. 
+                A taste of heritage reborn, celebrating the spirit that defended a nation's right to independence.
               </p>
             </div>
 
